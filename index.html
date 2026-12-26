@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Smart Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+
+        <header class="header">
+            <div class="brand">
+                <div class="logo">✓</div>
+                <div>
+                    <h1>TaskFlow</h1>
+                    <p>Your personal task manager</p>
+                </div>
+            </div>
+
+            <button id="theme-toggle" type="button">
+                Dark Mode
+            </button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="total-count">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pending-count">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2 id="completed-count">0</h2>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <div class="progress-heading">
+                <h3>Task Progress</h3>
+                <span id="progress-text">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar"></div>
+            </div>
+        </section>
+
+        <section class="task-manager">
+
+            <h2>Manage Tasks</h2>
+
+            <form id="form">
+                <input
+                    type="text"
+                    id="text"
+                    placeholder="Enter a new task..."
+                    aria-label="New task"
+                    maxlength="200"
+                    required
+                >
+
+                <button type="submit" class="primary-btn">
+                    + Add Task
+                </button>
+            </form>
+
+            <input
+                type="search"
+                id="search"
+                placeholder="Search tasks..."
+                aria-label="Search tasks"
+            >
+
+            <div class="filters">
+                <button type="button"
+                        data-filter="all"
+                        class="selected">
+                    All
+                </button>
+
+                <button type="button" data-filter="active">
+                    Active
+                </button>
+
+                <button type="button" data-filter="done">
+                    Done
+                </button>
+            </div>
+
+            <ul id="list"></ul>
+
+            <p id="empty-message">
+                No tasks yet. Add your first task!
+            </p>
+
+            <div class="footer">
+                <p id="count" aria-live="polite">
+                    0 tasks left
+                </p>
+
+                <button id="clear-completed" type="button">
+                    Clear Completed
+                </button>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>TaskFlow | InternCircle Project 02</p>
+        </footer>
+
+    </main>
+</body>
+</html>
